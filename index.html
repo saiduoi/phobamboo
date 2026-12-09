@@ -176,7 +176,7 @@
 
 <div class="menu-section">
   <div class="menu-text">
-    <h2>Xào <span data-en="(Stir Fry)" data-zh="（炒类）">(Stir Fry)</span></h2>
+    <h3>Xào <span data-en="(Stir Fry)" data-zh="（炒类）">(Stir Fry)</span></h3>
 
     <h4 class="dish-title">Cơm Xào Thập Cẩm Hoặc Hải Sản</h4>
     <p class="dish-desc"
@@ -185,21 +185,21 @@
       Stir fry with chicken, beef, and shrimp, or seafood
     </p>
 
-    <p>Cơm Chiên Thập Cẩm Hoặc Hải Sản</p>
+    <h4 class="dish-title">Cơm Chiên Thập Cẩm Hoặc Hải Sản</h4>
     <p class="dish-desc"
        data-en="Fried rice with chicken, beef, and, shrimp or seafood"
        data-zh="鸡肉、牛肉、虾或海鲜炒饭">
       Fried rice with chicken, beef, and shrimp, or seafood
     </p>
 
-    <p>Hủ Tiếu Hoặc Mì Xào Sốt Trứng Thập Cẩm</p>
+    <h4 class="dish-title">Hủ Tiếu Hoặc Mì Xào Sốt Trứng Thập Cẩm</h4>
     <p class="dish-desc"
        data-en="Egg or rice noodle in egg gravy with shrimp, chicken, and, beef or seafood"
        data-zh="蛋面或河粉配蛋汁，可选虾、鸡肉、牛肉或海鲜">
       Egg or rice noodle in egg gravy with shrimp, chicken, and beef, or seafood
     </p>
 
-    <p>Cơm Bò Hoặc Cá Lúc Lắc Trứng</p>
+    <h4 class="dish-title">Cơm Bò Hoặc Cá Lúc Lắc Trứng</h4>
     <p class="dish-desc"
        data-en="House plate rice with diced ribeye or fried diced fish in garlic sauce with fried egg"
        data-zh="招牌米饭配蒜香骰子牛肉或炸鱼块，并附煎蛋">
@@ -208,45 +208,56 @@
   </div>
 
   <div class="menu-images large">
-    <div class="image-box">PNG</div>
-    <div class="image-box">PNG</div>
-    <div class="image-box">PNG</div>
-  </div>
-</div>
+    <div class="image-box" role="img" aria-label="Photo of Cơm Xào combination stir fry">PNG</div>
+    <div class="image-box" role="img" aria-label="Photo of Cơm Chiên house fried rice">PNG</div>
+    <div class="image-box" role="img" aria-label="Photo of Cơm Bò Lúc Lắc shaking beef with fried egg">PNG</div>
+      </div>
+    </div>
+  </section>
 
-</div>
+  <!-- Reviews page -->
+<section class="reviews-bar" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading" data-en="Customer Reviews" data-zh="顾客评价">Customer Reviews</h2>
+      <div class="reviews-list">
+        <article class="review-item">
+          <p class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+          <blockquote data-en="“Best Phở Rib Bone in the area! Rich broth, generous portions, and great music.”"
+                      data-zh="“这一带最好吃的排骨河粉！汤底浓郁，分量足，音乐氛围也很棒。”">
+            “Best Phở Rib Bone in the area! Rich broth, generous portions, and great music.”
+          </blockquote>
+          <cite>— Michelle T. (Yelp)</cite>
+        </article>
 
-<script>
-window.addEventListener("scroll", function() {
-  const title = document.querySelector(".menu-title");
+        <article class="review-item">
+          <p class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+          <blockquote data-en="“The Cơm Sườn pork chop and Bò Lúc Lắc are cooked to perfection every single time.”"
+                      data-zh="“猪排饭和蒜香骰子牛肉每次火候都恰到好处。”">
+            “The Cơm Sườn pork chop and Bò Lúc Lắc are cooked to perfection every single time.”
+          </blockquote>
+          <cite>— David L. (Google)</cite>
+        </article>
 
-  let scroll = window.scrollY;
+        <article class="review-item">
+          <p class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+          <blockquote data-en="“Warm entrance, friendly staff, and authentic Bò Kho beef stew.”"
+                      data-zh="“店面温馨，员工热情，炖牛肉非常地道。”">
+            “Warm entrance, friendly staff, and authentic Bò Kho beef stew.”
+          </blockquote>
+          <cite>— Sarah K. (Yelp)</cite>
+        </article>
+      </div>
+    </section>
+  </main>
 
-  title.style.opacity = Math.max(0, 1 - scroll / 400);
-  title.style.transform = `translateY(${-scroll * 0.3}px)`;
-});
-</script>
+<footer>
+  <p data-en="© 2024 Pho Bamboo. All rights reserved."
+     data-zh="© 2024 Pho Bamboo。版权所有。">
+  </p>
+</footer>
 
-<script>
-function setLanguage(language) {
-  const elements = document.querySelectorAll("[data-en]");
+<script src="scripts/scrollanimation.js"></script>
 
-  elements.forEach(function(element) {
-    element.textContent = element.getAttribute("data-" + language);
-  });
-
-  document.body.classList.toggle("chinese-mode", language === "zh");
-}
-
-window.addEventListener("scroll", function() {
-  const title = document.querySelector(".menu-title");
-
-  let scroll = window.scrollY;
-
-  title.style.opacity = Math.max(0, 1 - scroll / 400);
-  title.style.transform = `translateY(${-scroll * 0.3}px)`;
-});
-</script>
+<script src="scripts/language.js"></script>
 
 </body>
 </html>
