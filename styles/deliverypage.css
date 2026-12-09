@@ -67,3 +67,40 @@
   border-radius: 30px;
   font-size: 20px;
 }
+
+/* Smooth transition + keyboard focus for delivery cards */
+.delivery-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.delivery-card:focus-visible,
+.call-button:focus-visible {
+  outline: 3px solid #ffcc00;
+  outline-offset: 4px;
+}
+
+/* Mobile responsiveness for phones */
+@media (max-width: 600px) {
+  .delivery-page {
+    padding: 80px 20px;
+  }
+
+  .delivery-page h1 {
+    font-size: 36px;
+  }
+
+  .delivery-intro {
+    font-size: 18px;
+  }
+
+  .delivery-card {
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .delivery-card:hover {
+    transform: none;
+  }
+}
