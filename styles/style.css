@@ -13,6 +13,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 40px;
+  align-items: center;
 
   background-color: white;
   padding: 30px;
@@ -20,7 +21,9 @@
   border-radius: 15px;
 }
 
-.menu-text h2 {
+/* Matches both h2 (original) and h3 (ADA heading hierarchy) */
+.menu-text h2,
+.menu-text h3 {
   font-size: 28px;
   margin-bottom: 20px;
 }
@@ -30,12 +33,14 @@
   font-weight: normal;
 }
 
-.menu-text p {
+.menu-text p,
+.menu-text .dish-title {
   font-size: 18px;
   line-height: 1.5;
 }
 
-.chinese-mode .menu-text h2 {
+.chinese-mode .menu-text h2,
+.chinese-mode .menu-text h3 {
   font-size: 35px;
 }
 
@@ -43,49 +48,78 @@
   font-size: 25px;
 }
 
-.chinese-mode .menu-text p {
+.chinese-mode .menu-text p,
+.chinese-mode .menu-text .dish-title {
   font-size: 23px;
 }
 
+/* Staggered Overlapping Card Stack (Desktop) */
 .menu-images {
-    position: relative;
-    width: 900px;
-    height: 280px;
-    margin: auto;
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  height: 250px;
+  margin: auto;
 }
 
 .image-box {
-    position: absolute;
+  position: absolute;
+  width: 300px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 15px;
+  background-color: #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
 
-    width: 300px;
-    height: 200px;
-
-    overflow: hidden;
-    border-radius: 15px;
-
-    background-color: #ddd;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+/* Ensures actual <img> photos fit the exact 300x200 box without blowing up */
+img.image-box {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .image-box:nth-child(1) {
-    top: 0;
-    left: 0;
-    z-index: 1;
+  top: 0;
+  left: 0;
+  z-index: 1;
 }
 
 .image-box:nth-child(2) {
-    top: 15px;
-    left: 250px; /* ~17% overlap */
-    z-index: 2;
+  top: 15px;
+  left: 220px;
+  z-index: 2;
 }
 
 .image-box:nth-child(3) {
-    top: 30px;
-    left: 500px; /* ~17% overlap */
-    z-index: 3;
+  top: 30px;
+  left: 440px;
+  z-index: 3;
+}
+
+/* Mobile & Tablet Responsive Layout (Prevents horizontal overflow on phones) */
+@media (max-width: 1024px) {
+  .menu-preview {
+    padding: 50px 20px;
+  }
+
+  .menu-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .menu-images {
+    position: static;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
 }

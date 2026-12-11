@@ -14,7 +14,7 @@ body {
     position: absolute;
     top: 20px;
     left: 20px;
-    z-index: 2;
+    z-index: 3;
 }
 
 .navbarA a {
@@ -26,26 +26,31 @@ body {
     color: lightgray;
 }
 
-/* Hide checkbox */
-#menu-toggle {
-    display: none;
-}
-
-/* Hamburger */
+/* Accessible Hamburger Button (replaces hidden checkbox) */
 .hamburger {
-    width: 30px;
+    width: 44px;
+    height: 44px;
+    padding: 7px;
+    background: transparent;
+    border: none;
     cursor: pointer;
 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+
     position: absolute;
-    top: 20px;
+    top: 16px;
     right: 20px;
-    z-index: 2;
+    z-index: 3;
 }
 
-.hamburger div {
+.hamburger span {
+    display: block;
     height: 3px;
     background-color: white;
-    margin: 5px 0;
+    margin: 3px 0;
     border-radius: 25px;
     transition: 0.3s;
 }
@@ -72,12 +77,12 @@ body {
     display: none;
 
     position: absolute;
-    top: 60px;
+    top: 64px;
     right: 20px;
 
     text-align: right;
     font-family: Ubuntu, sans-serif;
-    z-index: 2;
+    z-index: 3;
 }
 
 .dropdown-menu a {
@@ -94,7 +99,7 @@ body {
     color: lightgray;
 }
 
-/* Show menu when hamburger clicked */
-#menu-toggle:checked ~ .dropdown-menu {
+/* Show menu when hamburger button is clicked */
+.dropdown-menu.open {
     display: block;
 }

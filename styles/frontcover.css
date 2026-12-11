@@ -1,37 +1,62 @@
+/* ADA Fix #8: Visible keyboard focus outline & skip link */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ffcc00;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 10px;
+  background: #000000;
+  color: #ffffff;
+  padding: 10px 14px;
+  z-index: 9999;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+/* Front Cover */
 .frontCover {
   position: relative;
-
   height: 100vh;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
   text-align: center;
+  background-color: #333333; /* Darker fallback for WCAG AA contrast */
+  overflow: hidden;
+}
 
-  background-color: #888; /* temporary background */
-  /* background-image: url("food.jpg"); */
-  /* background-size: cover; */
-  /* background-position: center; */
-  }
-
-/* Shadow overlay */
-.frontCover::before {
-  content: "";
-
+.cover-gif {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
 
-  background: rgba(0, 0, 0, 0.25);
+/* ADA Fix #4: Increased overlay from 0.25 to 0.55 so white text passes 4.5:1 contrast */
+.frontCover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
 }
 
 /* Text above shadow */
 .frontCover h1,
 .frontCover .descrip {
   position: relative;
-  z-index: 1;
-  color: white;
+  z-index: 2;
+  color: #ffffff;
 }
 
 .frontCover h1 {
@@ -47,7 +72,77 @@
   padding: 0 20px;
 }
 
+/* Fixed invalid "position: center" from original code */
 .menu-preview {
-  position: center;
+  position: relative;
   z-index: 1;
+}
+
+/* Keep heading sizing identical to your original <p> dish titles */
+.dish-title {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 1em 0 0.25em;
+}
+
+/* Dropdown visibility when toggled via button */
+.dropdown-menu.open {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bottom Reviews Bar */
+.reviews-bar {
+  background-color: #222222;
+  color: #ffffff;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.reviews-bar h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.reviews-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.review-item {
+  flex: 1 1 280px;
+  max-width: 340px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.review-stars {
+  color: #ffd166;
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.review-item blockquote {
+  margin: 0 0 10px;
+  font-style: italic;
+}
+
+.review-item cite {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: #dddddd;
+}
+
+/* ADA Fix #7: Respect OS Reduced Motion setting */
+@media (prefers-reduced-motion: reduce) {
+  .menu-title {
+    transform: none !important;
+    opacity: 1 !important;
+  }
 }
