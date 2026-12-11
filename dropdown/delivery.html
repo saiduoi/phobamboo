@@ -1,34 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Delivery - Pho Bamboo</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery &amp; Ordering - Pho Bamboo</title>
   <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/deliverypage.css">
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <section class="delivery-page">
-    <h1>Delivery</h1>
+  <header class="delivery-header">
+    <nav aria-label="Page navigation">
+      <a href="../index.html" class="back-link" data-en="← Back to Home" data-zh="← 返回首页">← Back to Home</a>
+    </nav>
 
-    <p class="delivery-intro">
-      Enjoy Pho Bamboo from home. Order pickup or delivery through your favorite service.
+    <div class="language-switch" role="group" aria-label="Language switcher">
+      <button type="button" id="btn-en" aria-pressed="true" onclick="setLanguage('en')">English</button>
+      <button type="button" id="btn-zh" aria-pressed="false" onclick="setLanguage('zh')">中文</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="delivery-page">
+    <h1 data-en="Delivery &amp; Online Ordering" data-zh="外卖与在线订餐">Delivery &amp; Online Ordering</h1>
+
+    <p class="delivery-intro"
+       data-en="Enjoy Pho Bamboo from home. Order directly through our official webshop for in-store menu prices on delivery and pickup."
+       data-zh="在家也能享用 Pho Bamboo 美味。通过本店官方直营在线商店订购外卖或自取，享堂食原价。">
+      Enjoy Pho Bamboo from home. Order directly through our official webshop for in-store menu prices on delivery and pickup.
     </p>
 
-<div class="delivery-options">
-
-  <a href="https://www.ubereats.com/store/pho-bamboo/TK-yTy-FRLaPQlx2GaryJA?surfaceName=" 
-     class="delivery-card" 
-     target="_blank">
-    <h2>Uber Eats</h2>
-  </a>
-
-</div>
-
-    <div class="catering-info">
-      <h2>Prefer catering?</h2>
-      <p>Coming soon.</p>
+    <div class="delivery-options">
+      <!-- Sole Online Ordering Option: Official Pho Bamboo Uber Webshop -->
+      <a href="https://www.order.store/store/pho-bamboo/TK-yTy-FRLaPQlx2GaryJA"
+         class="delivery-card primary-card"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Order direct delivery or pickup from Pho Bamboo Webshop (opens in a new tab)">
+        <div>
+          <span class="card-badge" data-en="In-Store Menu Prices" data-zh="堂食原价">In-Store Menu Prices</span>
+          <h2 data-en="Order Delivery &amp; Pickup Online" data-zh="在线订购外卖与自取">Order Delivery &amp; Pickup Online</h2>
+          <p data-en="Order directly from Pho Bamboo with no marketplace markup. Delivered fast to your door by Uber courier or ready for in-store pickup."
+             data-zh="直接向本店下单，无平台溢价。由 Uber 骑手快速配送上门，或到店免排队自取。">
+            Order directly from Pho Bamboo with no marketplace markup. Delivered fast to your door by Uber courier or ready for in-store pickup.
+          </p>
+        </div>
+        <span class="card-cta" data-en="Order &amp; Pay Online →" data-zh="立即在线订餐支付 →">Order &amp; Pay Online →</span>
+      </a>
     </div>
-  </section>
 
+    <!-- Catering & Phone Order Section -->
+    <section class="call-box" aria-labelledby="catering-heading">
+      <h2 id="catering-heading" data-en="Prefer Catering or Pay at Pickup?" data-zh="需要餐饮服务或到店付款？">
+        Prefer Catering or Pay at Pickup?
+      </h2>
+      <p data-en="Catering packages are coming soon! For large party trays or phone pickup orders, give us a call."
+         data-zh="团体餐饮套餐即将推出！如需大份派对餐盘或电话订餐到店付款，欢迎致电联系我们。">
+        Catering packages are coming soon! For large party trays or phone pickup orders, give us a call.
+      </p>
+      <!-- Replace +16260000000 with Pho Bamboo's real phone number -->
+      <a href="tel:+16260000000" class="call-button" data-en="Call to Order" data-zh="致电订餐">Call to Order</a>
+    </section>
+  </main>
+
+  <script>
+    function setLanguage(language) {
+      const elements = document.querySelectorAll("[data-en]");
+      elements.forEach(function (element) {
+        element.textContent = element.getAttribute("data-" + language);
+      });
+
+      document.documentElement.lang = language === "zh" ? "zh-Hans" : "en";
+      document.body.classList.toggle("chinese-mode", language === "zh");
+
+      document.getElementById("btn-en").setAttribute("aria-pressed", language === "en");
+      document.getElementById("btn-zh").setAttribute("aria-pressed", language === "zh");
+    }
+  </script>
 </body>
 </html>

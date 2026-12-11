@@ -1,105 +1,169 @@
+/* Base Reset */
 body {
-    margin: 0;
+  margin: 0;
 }
 
-.navbarA {
-    width: 240px;
-    font-size: 20px;
-    font-family: Ubuntu, sans-serif;
-    font-weight: bold;
-
-    display: flex;
-    justify-content: space-between;
-
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    z-index: 3;
+.site-header {
+  background-color: #ffffff;
+  color: #111111;
+  width: 100%;
+  position: relative;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-.navbarA a {
-    text-decoration: none;
-    color: white;
+.header-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
 }
 
-.navbarA a:hover {
-    color: lightgray;
+/* Top Utility Bar (Language Switcher) */
+.header-top-bar {
+  border-bottom: 1px solid #eeeeee;
+  padding: 10px 0;
 }
 
-/* Accessible Hamburger Button (replaces hidden checkbox) */
-.hamburger {
-    width: 44px;
-    height: 44px;
-    padding: 7px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
+.top-bar-inner {
+  display: flex;
+  justify-content: flex-end;
+}
 
-    display: flex;
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.language-switch button {
+  background: transparent;
+  border: none;
+  padding: 8px 10px;
+  font-family: Ubuntu, system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: #444444;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.language-switch button:hover {
+  color: #000000;
+}
+
+.language-switch button[aria-pressed="true"] {
+  font-weight: 700;
+  color: #111111;
+}
+
+/* Main Navigation Bar */
+.header-main-bar {
+  padding: 18px 0;
+}
+
+.main-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Left Brand Title & Subtitle */
+.brand-logo {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.25;
+}
+
+.brand-subtitle {
+  font-family: Ubuntu, system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: #666666;
+  margin-top: 2px;
+}
+
+/* Right Nav Links & CTA Group */
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-family: Ubuntu, system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333333;
+  padding: 8px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: #111111;
+}
+
+.nav-link.active {
+  font-weight: 700;
+  color: #111111;
+  border-bottom-color: #6b3410;
+}
+
+/* Dark Brown Rounded CTA Button */
+.header-cta-btn {
+  display: inline-block;
+  background-color: #4a230b;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: Ubuntu, system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 13px 26px;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.header-cta-btn:hover {
+  background-color: #361907;
+  transform: translateY(-1px);
+}
+
+/* Responsive Wrapping for Tablets & Phones */
+@media (max-width: 920px) {
+  .header-container {
+    padding: 0 20px;
+  }
+
+  .main-bar-inner {
     flex-direction: column;
-    justify-content: center;
-    align-items: flex-end;
+    align-items: flex-start;
+    gap: 14px;
+  }
 
-    position: absolute;
-    top: 16px;
-    right: 20px;
-    z-index: 3;
-}
+  .nav-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+  }
 
-.hamburger span {
-    display: block;
-    height: 3px;
-    background-color: white;
-    margin: 3px 0;
-    border-radius: 25px;
-    transition: 0.3s;
-}
-
-.one {
-    width: 30px;
-}
-
-.two {
-    width: 20px;
-}
-
-.three {
-    width: 25px;
-}
-
-.hamburger:hover .two,
-.hamburger:hover .three {
-    width: 30px;
-}
-
-/* Dropdown menu */
-.dropdown-menu {
-    display: none;
-
-    position: absolute;
-    top: 64px;
-    right: 20px;
-
-    text-align: right;
-    font-family: Ubuntu, sans-serif;
-    z-index: 3;
-}
-
-.dropdown-menu a {
-    display: block;
-    padding: 10px 0;
-
-    text-decoration: none;
-    color: white;
-    font-size: 18px;
-    font-weight: bold;
-}
-
-.dropdown-menu a:hover {
-    color: lightgray;
-}
-
-/* Show menu when hamburger button is clicked */
-.dropdown-menu.open {
-    display: block;
+  .main-nav {
+    gap: 16px;
+  }
 }
