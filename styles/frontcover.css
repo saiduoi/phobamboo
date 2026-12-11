@@ -1,3 +1,4 @@
+/* ADA Fix #8: Visible keyboard focus outline & skip link */
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid #ffcc00;
@@ -19,24 +20,18 @@ button:focus-visible {
   top: 10px;
 }
 
-/* Front cover styles */
+/* Front Cover */
 .frontCover {
   position: relative;
-
-  height: 100vh;
-
+  height: calc(100vh - 115px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
   text-align: center;
-
-  background-color: #888; /* temporary background */
-  /* background-image: url("food.jpg"); */
-  /* background-size: cover; */
-  /* background-position: center; */
-  }
+  background-color: #333333; /* Darker fallback for WCAG AA contrast */
+  overflow: hidden;
+}
 
 .cover-gif {
   position: absolute;
@@ -47,12 +42,12 @@ button:focus-visible {
   z-index: 0;
 }
 
-/* Shadow overlay */
+/* ADA Fix #4: Increased overlay from 0.25 to 0.55 so white text passes 4.5:1 contrast */
 .frontCover::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(0, 0, 0, 0.55);
   z-index: 1;
 }
 
@@ -61,7 +56,7 @@ button:focus-visible {
 .frontCover .descrip {
   position: relative;
   z-index: 2;
-  color: white;
+  color: #ffffff;
 }
 
 .frontCover h1 {
@@ -77,22 +72,20 @@ button:focus-visible {
   padding: 0 20px;
 }
 
+/* Fixed invalid "position: center" from original code */
 .menu-preview {
   position: relative;
   z-index: 1;
 }
 
+/* Keep heading sizing identical to your original <p> dish titles */
 .dish-title {
   font-size: 1rem;
   font-weight: bold;
   margin: 1em 0 0.25em;
 }
 
-.dropdown-menu.open {
-  display: flex;
-  flex-direction: column;
-}
-
+/* Bottom Reviews Bar */
 .reviews-bar {
   background-color: #222222;
   color: #ffffff;
@@ -140,14 +133,10 @@ button:focus-visible {
   color: #dddddd;
 }
 
+/* ADA Fix #7: Respect OS Reduced Motion setting */
 @media (prefers-reduced-motion: reduce) {
   .menu-title {
     transform: none !important;
     opacity: 1 !important;
   }
-}
-
-img.image-box {
-  object-fit: cover;
-  display: block;
 }
